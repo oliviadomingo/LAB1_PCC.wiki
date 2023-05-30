@@ -7,6 +7,7 @@ To start with, it is necessary (as we are working with jupyter and with an objec
 
 
  **import numpy as np**
+
  **import matlolib.pyplot as plt**
 
 
@@ -21,10 +22,13 @@ We set the number of genes attribute with an int variable, and the genotype attr
 ***
 
 
-**class Individual:
-    def __init__(self, ngenes = None, genotype = None):
-        self.ngenes = int(ngenes)
-        self.genotype = np.array(genotype)**
+**class Individual:**
+
+  **def __init__(self, ngenes = None, genotype = None):**
+
+  **self.ngenes = int(ngenes)**
+
+  **self.genotype = np.array(genotype)**
 
 ***
 
@@ -33,8 +37,9 @@ Once the main idea is stablished, we are going to define a method to set a binar
 
 ***
 
-**def set_random_genotype(self):
-        self.genotype = np.random.binomial(1, 0.5, size=self.ngenes)**
+**def set_random_genotype(self):**
+
+**self.genotype = np.random.binomial(1, 0.5, size=self.ngenes)**
 
 ***
 
@@ -43,10 +48,14 @@ In order of this method to run correctly, we need to define a seed and create a 
 
 ***
 **# define the seed**
+
 **np.random.seed(123)**
 
+
 **# creating 1000 individuals**
+
 **numind = 1000**
+
 **pob = [Individual1(ngenes=4) for _ in range(numind)]**
 
 ***
@@ -58,18 +67,35 @@ We need to highlight that to process this last step, the initialization suffers 
 
 ***
 **class Individual2:**
-    **def __init__(self, ngenes=10, limabajo=None, limarriba=None, genotype=None):**
-        **self.ngenes = int(ngenes)**
-        **if limabajo is None:**
-            **limabajo = [0]*self.ngenes**
-        **if limarriba is None:**
-            **limarriba = [1]*self.ngenes**
-        **self.limabajo = np.array(limabajo)**
-        **self.limarriba = np.array(limarriba)**
-        **if genotype is None:**
-            **self.genotype = np.zeros(self.ngenes)**
-            **self.set_random_genotype()**
-        **else:**
-            **self.genotype = np.array(genotype)**
+
+**def __init__(self, ngenes=10, limabajo=None, limarriba=None, genotype=None):**
+
+**self.ngenes = int(ngenes)**
+
+**if limabajo is None:**
+
+**limabajo = [0]*self.ngenes**
+
+**if limarriba is None:**
+
+**limarriba = [1]*self.ngenes**
+
+**self.limabajo = np.array(limabajo)**
+
+**self.limarriba = np.array(limarriba)**
+
+**if genotype is None:**
+
+**self.genotype = np.zeros(self.ngenes)**
+
+**self.set_random_genotype()**
+
+**else:**
+
+**self.genotype = np.array(genotype)**
+
 
 ***
+
+
+It is necessary to comment that the lines of code shown above are not well aligned.
